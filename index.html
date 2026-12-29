@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111611">
+  <title>IRONFRONT — The March at Greyvale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://unpkg.com/three@0.165.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.165.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <main class="game-shell">
+    <div id="viewport" aria-label="3D battlefield simulation"></div>
+    <div class="world-vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ironfront home"><span class="brand-mark">I</span><span>IRONFRONT <small>FIELD COMMAND</small></span></a>
+      <div class="battle-title"><span class="eyebrow">THE NORTHERN MARCHES · YEAR 1147</span><h1>THE MARCH AT GREYVALE</h1></div>
+      <div class="live-status"><i></i><span id="statusText">LIVE SIMULATION</span><span class="live-divider"></span><span id="clock">00:00</span></div>
+    </header>
+    <section class="battle-hud" aria-label="Battle status">
+      <article class="side-card green-card">
+        <div class="side-heading"><span class="faction-icon green-icon">✦</span><div><span class="eyebrow">THE WESTERN ALLIANCE</span><h2>GREENWARD</h2></div><span class="side-state" id="greenState">ADVANCING</span></div>
+        <div class="side-stats"><div><strong id="greenUnits">12</strong><span>FIELD</span></div><div><strong id="greenReinforcements">0</strong><span>FALLEN</span></div><div><strong id="greenMorale">100</strong><span>HQ</span></div></div>
+        <div class="morale-track"><span id="greenMoraleBar"></span></div>
+      </article>
+      <div class="versus"><span>VS</span></div>
+      <article class="side-card orange-card">
+        <div class="side-heading"><span class="faction-icon orange-icon">✦</span><div><span class="eyebrow">THE EMBER LEGION</span><h2>ASHEN CROWN</h2></div><span class="side-state" id="orangeState">ADVANCING</span></div>
+        <div class="side-stats"><div><strong id="orangeUnits">12</strong><span>FIELD</span></div><div><strong id="orangeReinforcements">0</strong><span>FALLEN</span></div><div><strong id="orangeMorale">100</strong><span>HQ</span></div></div>
+        <div class="morale-track"><span id="orangeMoraleBar"></span></div>
+      </article>
+    </section>
+    <div class="objective-callout" id="objectiveCallout"><span class="objective-symbol">◆</span><div><span class="eyebrow">CONTESTED GROUND</span><strong id="objectiveLabel">GREYVALE KEEP</strong></div><span class="objective-sep"></span><span class="objective-owner" id="objectiveOwner">NEUTRAL</span></div>
+    <aside class="event-panel"><div class="panel-heading"><span class="eyebrow">FIELD REPORT</span><span class="report-live">● NOW</span></div><div id="eventList" class="event-list"></div></aside>
+    <div class="bottom-left"><span class="compass">N</span><span class="terrain-note">GREYVALE VALLEY <i>·</i> WIND NW <i>·</i> 8°C</span></div>
+    <div class="camera-hint" id="cameraHint">DRAG TO ORBIT <span>·</span> SCROLL TO ZOOM</div>
+    <nav class="controls" aria-label="Simulation controls">
+      <button class="control-button" id="playButton" aria-label="Pause simulation"><span class="control-icon" id="playIcon">Ⅱ</span><span id="playLabel">PAUSE</span></button>
+      <span class="control-rule"></span>
+      <button class="speed-button" data-speed="1">1×</button><button class="speed-button active" data-speed="2">2×</button><button class="speed-button" data-speed="4">4×</button>
+      <span class="control-rule"></span>
+      <button class="icon-button" id="cameraButton" title="Reset camera" aria-label="Reset camera">⌖</button>
+      <button class="icon-button" id="soundButton" title="Toggle battle ambience" aria-label="Toggle sound">♫</button>
+      <button class="icon-button" id="restartButton" title="Restart battle" aria-label="Restart battle">↻</button>
+    </nav>
+    <div class="loading-screen" id="loading"><div class="loading-crest">I</div><span>PREPARING THE FIELD</span><div class="loading-line"><i></i></div></div>
+    <div class="result-banner" id="resultBanner"><span class="eyebrow">BATTLE CONCLUDED</span><strong id="resultTitle"></strong><button id="againButton">WATCH AGAIN ↻</button></div>
+    <footer class="footer"><span>AN AUTONOMOUS BATTLE SIMULATION</span><span>NO COMMANDS. ONLY CONSEQUENCES.</span></footer>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
